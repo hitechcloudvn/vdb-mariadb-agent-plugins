@@ -1,0 +1,5 @@
+mcp>=2.4,<3
+jsonschema>=4.23
+PyYAML>=6
+pytest>=8
+uv>=0.9

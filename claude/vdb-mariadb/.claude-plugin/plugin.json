@@ -1,0 +1,11 @@
+{
+  "name": "vdb-mariadb",
+  "version": "0.1.0",
+  "description": "HiTechCloud vDB MariaDB skills and the read-only vdb-mariadb-mcp server for Claude Code.",
+  "author": { "name": "HiTechCloud", "url": "https://hitechcloud.vn" },
+  "homepage": "https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins",
+  "repository": "https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["mariadb", "vdb", "hitechcloud", "mcp"],
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "vdb-mariadb": {
+      "command": "uvx",
+      "args": ["--from", "https://github.com/hitechcloudvn/vdb-mariadb-mcp/releases/download/v0.1.0/vdb_mariadb_mcp-0.1.0-py3-none-any.whl", "vdb-mariadb-mcp"],
+      "env_vars": [
+        "VDB_MARIADB_HOST",
+        "VDB_MARIADB_PORT",
+        "VDB_MARIADB_USER",
+        "VDB_MARIADB_PASSWORD",
+        "VDB_MARIADB_DATABASE",
+        "VDB_MARIADB_SSL_MODE",
+        "VDB_MARIADB_SSL_CA"
+      ]
+    }
+  }
+}

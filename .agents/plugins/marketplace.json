@@ -1,0 +1,14 @@
+{
+  "name": "hitechcloud-vdb",
+  "interface": { "displayName": "HiTechCloud vDB" },
+  "owner": { "name": "HiTechCloud", "url": "https://hitechcloud.vn" },
+  "plugins": [
+    {
+      "name": "vdb-mariadb",
+      "source": { "source": "local", "path": "./codex/vdb-mariadb" },
+      "policy": { "installation": "AVAILABLE" },
+      "category": "Databases",
+      "description": "vDB MariaDB skills + the read-only vdb-mariadb-mcp server."
+    }
+  ]
+}

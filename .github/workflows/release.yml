@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - name: Check tag matches the plugin versions
+        run: |
+          for f in .claude-plugin/marketplace.json claude/vdb-mariadb/.claude-plugin/plugin.json codex/vdb-mariadb/.codex-plugin/plugin.json; do
+            v=$(python -c "import json,sys;d=json.load(open('$f'));print(d.get('version') or d['metadata']['version'])")
+            [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "$f has $v, tag is ${GITHUB_REF_NAME}"; exit 1; }
+          done
+      - run: python scripts/validate.py && python scripts/sync_skills.py --check && python scripts/smoke_mcp.py
+      - name: Package
+        run: |
+          mkdir dist
+          n=vdb-mariadb-agent-plugins-${GITHUB_REF_NAME#v}
+          git archive --format=tar.gz --prefix="$n/" -o "dist/$n.tar.gz" HEAD
+          (cd claude && zip -qr "../dist/vdb-mariadb-claude-plugin-${GITHUB_REF_NAME#v}.zip" vdb-mariadb)
+          (cd codex && zip -qr "../dist/vdb-mariadb-codex-plugin-${GITHUB_REF_NAME#v}.zip" vdb-mariadb)
+          cp cursor/mcp.json dist/cursor-mcp.json
+          cp vscode/mcp.json dist/vscode-mcp.json
+          cp opencode/opencode.json dist/opencode.json
+          (cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "${GITHUB_REF_NAME}" --notes "See [CHANGELOG.md](CHANGELOG.md)."

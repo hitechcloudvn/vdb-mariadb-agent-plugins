@@ -1,0 +1,18 @@
+{
+  "name": "hitechcloud-vdb",
+  "owner": { "name": "HiTechCloud", "url": "https://hitechcloud.vn" },
+  "metadata": {
+    "description": "HiTechCloud plugins for vDB MariaDB. Install next to the official MariaDB AI Plugins (mariadb/ai-plugins).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "vdb-mariadb",
+      "source": "./claude/vdb-mariadb",
+      "description": "vDB MariaDB skills (sizing, secure connection, HA/backup, version compatibility) + the read-only vdb-mariadb-mcp server.",
+      "version": "0.1.0",
+      "category": "database",
+      "keywords": ["mariadb", "vdb", "hitechcloud", "mcp"]
+    }
+  ]
+}

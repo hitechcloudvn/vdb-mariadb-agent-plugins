@@ -1,0 +1,20 @@
+{
+  "name": "vdb-mariadb",
+  "version": "0.1.0",
+  "description": "HiTechCloud vDB MariaDB skills and the read-only vdb-mariadb-mcp server for Codex.",
+  "author": { "name": "HiTechCloud", "url": "https://hitechcloud.vn" },
+  "homepage": "https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins",
+  "repository": "https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["mariadb", "vdb", "hitechcloud", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HiTechCloud vDB MariaDB",
+    "shortDescription": "vDB MariaDB skills + read-only diagnostic MCP server.",
+    "longDescription": "Plan sizing, secure TLS connections, HA/backup responsibilities and version compatibility (11.8 / 11.4 / 10.11 LTS) for HiTechCloud vDB MariaDB, plus read-only MCP tools for TLS, privileges, top queries, EXPLAIN, indexes, MariaDB Vector and replication. Use together with the official MariaDB AI Plugins.",
+    "developerName": "HiTechCloud",
+    "category": "Databases",
+    "websiteURL": "https://hitechcloud.vn/vdb-mariadb/"
+  }
+}

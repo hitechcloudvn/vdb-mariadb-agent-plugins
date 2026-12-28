@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "vdb-mariadb": {
+      "type": "local",
+      "command": ["uvx", "--from", "https://github.com/hitechcloudvn/vdb-mariadb-mcp/releases/download/v0.1.0/vdb_mariadb_mcp-0.1.0-py3-none-any.whl", "vdb-mariadb-mcp"],
+      "enabled": true,
+      "environment": {
+        "VDB_MARIADB_HOST": "{env:VDB_MARIADB_HOST}",
+        "VDB_MARIADB_USER": "{env:VDB_MARIADB_USER}",
+        "VDB_MARIADB_DATABASE": "{env:VDB_MARIADB_DATABASE}",
+        "VDB_MARIADB_SSL_MODE": "verify-full"
+      }
+    }
+  }
+}
