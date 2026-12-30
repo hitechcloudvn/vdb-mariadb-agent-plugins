@@ -1,15 +1,22 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="vDB MariaDB plugin for coding agents: One plugin that gives five coding agents the read-only vDB MariaDB server and four skills"></p>
 
-# vdb-mariadb-agent-plugins
+# vDB MariaDB plugin for coding agents
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the
-> MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+Plugin marketplace for Claude Code and Codex, plus ready-made configuration for Cursor, VS Code and OpenCode. The `vdb-mariadb` plugin starts the read-only [vdb-mariadb-mcp](https://github.com/hitechcloudvn/vdb-mariadb-mcp) server with `uvx` and adds four skills about HiTechCloud vDB MariaDB. Install it next to the official [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins) (GPL-2.0), which this repository does not fork, rename or copy.
 
-Plugin marketplace for **[HiTechCloud vDB MariaDB](https://hitechcloud.vn/vdb-mariadb/)**
-(managed MariaDB 11.8 LTS, 11.4 LTS and 10.11 LTS) for Claude Code, Codex, Cursor, VS Code and
-OpenCode. One plugin, `vdb-mariadb`, contains:
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-agent-plugins-en.pptx), [PDF](docs/presentation/vdb-mariadb-agent-plugins-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What you get after installing: Two marketplaces; Read-only MCP server; Four vDB skills; Config for three more tools; Pinned sources; Checked on three systems"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Set variables → Store the password → Install the plugin → Agent starts the server → Tools answer"></p>
+
+## What the plugin contains
 
 * the read-only **[vdb-mariadb-mcp](https://github.com/hitechcloudvn/vdb-mariadb-mcp)** server
   (plans and order option ids without prices, TLS and privilege checks, top queries, EXPLAIN,
@@ -26,7 +33,7 @@ on the MariaDB Ecosystem Hub is in progress.
 
 ## Requirements
 
-* [uv](https://docs.astral.sh/uv/) (`uvx` on `PATH`) and Python 3.10+, used to start the MCP server.
+* [uv](https://docs.astral.sh/uv/) (`uvx` on `PATH`) and Python 3.11+, used to start the MCP server.
 * A dedicated least-privilege vDB account for the agent, for example from
   `vdb-agent-kit grants --role readonly --db <app>`.
 * Environment variables before you start the agent:
@@ -115,6 +122,8 @@ The official plugin configures its own connection: run `mariadb-shell -- mcp set
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml)
+
 ```sh
 pip install -r requirements-ci.txt
 python scripts/validate.py          # manifest schemas + skills frontmatter lint
@@ -131,3 +140,7 @@ commit.
 
 [Apache-2.0](LICENSE) © 2026 HiTechCloud. The official MariaDB AI Plugins are a separate project
 under GPL-2.0 and are not included here.
+
+## Project documents
+
+[License](LICENSE) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

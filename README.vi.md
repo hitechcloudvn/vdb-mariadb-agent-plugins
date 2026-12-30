@@ -1,15 +1,22 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Plugin vDB MariaDB cho coding agent: Một plugin đưa máy chủ MCP chỉ đọc và bốn skill vDB MariaDB vào năm coding agent"></p>
 
-# vdb-mariadb-agent-plugins
+# Plugin vDB MariaDB cho coding agent
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB
-> Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+Kho plugin cho Claude Code và Codex, kèm cấu hình có sẵn cho Cursor, VS Code và OpenCode. Plugin `vdb-mariadb` khởi động máy chủ chỉ đọc [vdb-mariadb-mcp](https://github.com/hitechcloudvn/vdb-mariadb-mcp) bằng `uvx` và thêm bốn skill về HiTechCloud vDB MariaDB. Hãy cài song song với [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins) chính thức (GPL-2.0); kho này không fork, đổi tên hay sao chép các plugin đó.
 
-Kho plugin cho **[HiTechCloud vDB MariaDB](https://hitechcloud.vn/vdb-mariadb/)** (MariaDB được
-quản trị, các phiên bản 11.8 LTS, 11.4 LTS và 10.11 LTS) dành cho Claude Code, Codex, Cursor,
-VS Code và OpenCode. Một plugin duy nhất, `vdb-mariadb`, gồm:
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-agent-plugins-vi.pptx), [PDF](docs/presentation/vdb-mariadb-agent-plugins-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Cài xong bạn có gì: Hai marketplace; Máy chủ MCP chỉ đọc; Bốn skill về vDB; Cấu hình cho ba công cụ khác; Nguồn được ghim; Thử trên ba hệ điều hành"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Đặt biến kết nối → Lưu mật khẩu → Cài plugin → Agent bật máy chủ → Công cụ trả lời"></p>
+
+## Plugin gồm những gì
 
 * máy chủ MCP chỉ đọc **[vdb-mariadb-mcp](https://github.com/hitechcloudvn/vdb-mariadb-mcp)**
   (gói và id tuỳ chọn đặt hàng, không kèm giá; kiểm tra TLS và quyền; truy vấn tốn nhất; EXPLAIN;
@@ -26,7 +33,7 @@ HiTechCloud đang trong quá trình tham gia MariaDB Ecosystem Hub.
 
 ## Yêu cầu
 
-* [uv](https://docs.astral.sh/uv/) (`uvx` có trong `PATH`) và Python 3.10 trở lên để chạy máy chủ MCP.
+* [uv](https://docs.astral.sh/uv/) (`uvx` có trong `PATH`) và Python 3.11 trở lên để chạy máy chủ MCP.
 * Một tài khoản vDB riêng, quyền tối thiểu cho agent, ví dụ tạo bằng
   `vdb-agent-kit grants --role readonly --db <app>`.
 * Biến môi trường trước khi mở agent:
@@ -115,6 +122,8 @@ Plugin chính thức tự cấu hình kết nối: chạy `mariadb-shell -- mcp 
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins/actions/workflows/ci.yml)
+
 ```sh
 pip install -r requirements-ci.txt
 python scripts/validate.py          # kiểm tra schema manifest + frontmatter của skill
@@ -130,3 +139,7 @@ Skill được sửa ở vdb-mariadb-agent-kit, không sửa ở đây; CI báo 
 
 [Apache-2.0](LICENSE) © 2026 HiTechCloud. MariaDB AI Plugins chính thức là dự án riêng theo
 GPL-2.0 và không nằm trong kho này.
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

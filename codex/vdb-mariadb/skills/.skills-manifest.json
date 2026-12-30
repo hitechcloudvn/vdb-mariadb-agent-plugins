@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/hitechcloudvn/vdb-mariadb-agent-kit",
-  "commit": "1e6216600136802b438038f12b831d78b5ebb0b4",
+  "commit": "b35ea25ca24fcf1fb07b090eb4b554d4f43b6348",
   "skills": {
     "vdb-mariadb-connect": {
       "SKILL.md": "2e0e9d10cc469e718fd0fded8b272fa26b24ae3ca932c6544711dba2eb5b4fca"
